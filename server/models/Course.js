@@ -19,7 +19,6 @@ const courseSchema = new mongoose.Schema(
       default: 'Beginner',
     },
     duration: { type: String, required: true },
-    price: { type: Number, required: true },
     rating: { type: Number, default: 4.5 },
     numReviews: { type: Number, default: 0 },
     syllabus: [moduleSchema],

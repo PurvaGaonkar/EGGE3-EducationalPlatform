@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Container, Grid, Typography, Skeleton } from '@mui/material';
+import { Box, Container, Grid, Skeleton } from '@mui/material';
 import Hero from '../components/Hero/Hero.jsx';
 import FeaturesSection from '../components/Home/FeaturesSection.jsx';
+import LearningPathSection from '../components/Home/LearningPathSection.jsx';
+import CommunitySection from '../components/Home/CommunitySection.jsx';
 import TestimonialsSection from '../components/Home/TestimonialsSection.jsx';
 import FaqSection from '../components/Home/FaqSection.jsx';
 import CourseCard from '../components/Cards/CourseCard.jsx';
@@ -32,10 +34,11 @@ export const Home = () => {
     <Box sx={{ pb: 10 }}>
       <Hero />
       <FeaturesSection />
+      <LearningPathSection />
 
       {/* Featured Courses Section */}
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <SectionTitle title="Featured Learning Tracks" subtitle="Explore" />
+        <SectionTitle title="Explore Featured Programs" subtitle="Programs" />
         <Grid container spacing={4}>
           {loading
             ? Array(3).fill(0).map((_, i) => (
@@ -53,6 +56,7 @@ export const Home = () => {
         </Grid>
       </Container>
 
+      <CommunitySection />
       <TestimonialsSection />
       <FaqSection />
     </Box>

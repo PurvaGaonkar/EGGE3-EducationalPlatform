@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Box, Container, Grid, Typography, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Divider, Rating, TextField, Alert } from '@mui/material';
+import { Box, Container, Grid, Typography, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Divider, Alert } from '@mui/material';
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material';
 import { useAuth } from '../hooks/useAuth.js';
 import api from '../services/api.js';
@@ -13,8 +13,6 @@ export const CourseDetails = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [enrolled, setEnrolled] = useState(false);
-  const [comment, setComment] = useState('');
-  const [rating, setRating] = useState(5);
   const [success, setSuccess] = useState('');
 
   const fetchCourseData = async () => {
@@ -51,19 +49,6 @@ export const CourseDetails = () => {
     }
   };
 
-  const handleAddReview = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await api.post(`/courses/${id}/reviews`, { rating, comment });
-      if (res.data.success) {
-        setComment('');
-        fetchCourseData();
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
   if (loading || !course) return <Typography align="center" mt={10}>Loading course details...</Typography>;
 
   return (
@@ -91,8 +76,7 @@ export const CourseDetails = () => {
           <Card sx={{ background: 'rgba(15,23,42,0.4)', border: '1px solid rgba(255,255,255,0.05)', position: 'sticky', top: 100 }}>
             <CardContent sx={{ p: 4 }}>
               <img src={course.thumbnail || 'https://images.unsplash.com/photo-1618401471353-b98aedd07871?q=80&w=600'} alt={course.title} style={{ width: '100%', borderRadius: '8px', marginBottom: '16px' }} />
-              <Typography variant="h4" sx={{ color: '#10b981', fontWeight: 800, mb: 2 }}>${course.price}</Typography>
-              <Button onClick={handleEnroll} fullWidth variant="contained" size="large" disabled={enrolled}>{enrolled ? 'Enrolled' : 'Enroll Now'}</Button>
+              <Button onClick={handleEnroll} fullWidth variant="contained" size="large" disabled={enrolled} sx={{ mb: 2 }}>{enrolled ? 'Enrolled' : 'Enroll in Program'}</Button>
               <Divider sx={{ my: 3 }} />
               <Typography variant="body2" color="text.secondary">Instructor: <b>{course.instructor}</b></Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>Level: <b>{course.difficulty}</b></Typography>

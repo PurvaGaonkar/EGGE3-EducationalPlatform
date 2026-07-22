@@ -38,7 +38,7 @@ export const Courses = () => {
     <Container maxWidth="lg" sx={{ py: 10 }}>
       <SectionTitle title="Accelerated Learning Tracks" subtitle="Catalog" />
       <Box display="flex" flexDirection={{ xs: 'column', md: 'row' }} gap={2} mb={4} alignItems="center">
-        <TextField fullWidth size="small" placeholder="Search course title..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+        <TextField fullWidth size="small" placeholder="Search program title..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         <FormControl size="small" sx={{ minWidth: 150 }}>
           <InputLabel>Difficulty</InputLabel>
           <Select value={difficulty} label="Difficulty" onChange={(e) => { setDifficulty(e.target.value); setPage(1); }}>
@@ -52,14 +52,12 @@ export const Courses = () => {
           <InputLabel>Sort By</InputLabel>
           <Select value={sort} label="Sort By" onChange={(e) => setSort(e.target.value)}>
             <MenuItem value="default">Newest</MenuItem>
-            <MenuItem value="price_asc">Price: Low to High</MenuItem>
-            <MenuItem value="price_desc">Price: High to Low</MenuItem>
             <MenuItem value="rating">Top Rated</MenuItem>
           </Select>
         </FormControl>
       </Box>
       <Tabs value={category} onChange={(e, val) => { setCategory(val); setPage(1); }} sx={{ mb: 4 }} textColor="primary" indicatorColor="primary">
-        {['All', 'Development', 'Design', 'Data Science'].map(c => <Tab key={c} label={c} value={c} />)}
+        {['All', 'Development', 'AI', 'Data Science', 'Cloud', 'Security', 'Languages', 'Interview Prep'].map(c => <Tab key={c} label={c} value={c} />)}
       </Tabs>
       <Grid container spacing={4}>
         {loading

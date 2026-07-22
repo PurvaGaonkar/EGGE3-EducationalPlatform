@@ -1,48 +1,45 @@
 import React from 'react';
-import { Box, Container, Grid, Card, CardContent, Typography } from '@mui/material';
-import { FaBoxes, FaLock, FaCertificate, FaRocket } from 'react-icons/fa';
+import { Box, Container, Grid, Card, CardContent, Typography, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
+import { FaUserGraduate, FaFolderOpen, FaGraduationCap, FaBriefcase, FaTrophy, FaUsers, FaDotCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import SectionTitle from '../SectionTitle/SectionTitle.jsx';
 
-const features = [
-  { title: 'Modular Architecture', desc: 'Every feature split into fine-grained components and separate files for ease of comprehension.', icon: <FaBoxes size={28} /> },
-  { title: 'Ironclad JWT Security', desc: 'Secure authorization flows using bcrypt hashes, HTTP-only cookies, and role protections.', icon: <FaLock size={28} /> },
-  { title: 'Certified Tracks', desc: 'Earn cryptographic certificates of completion directly upon finishing advanced project tasks.', icon: <FaCertificate size={28} /> },
-  { title: 'Vercel-Grade Speed', desc: 'Blazing fast load times with lazy-loaded modules and highly optimized React 19 builds.', icon: <FaRocket size={28} /> },
+const whyEdge = [
+  { title: 'Personal Mentorship', desc: 'Each student is tracked personally.', items: ['Resume Reviews', 'Doubt Solving', 'Coding Help', 'Interview Preparation', 'Roadmaps', 'Weekly Live Guidance'], icon: <FaUserGraduate size={24} /> },
+  { title: 'Real Projects', desc: 'Work on startup and enterprise-grade code.', items: ['Startup Projects', 'Company Projects', 'Team Collaboration', 'GitHub Portfolio', 'Verified Certificates'], icon: <FaFolderOpen size={24} /> },
+  { title: 'Live Mentors', desc: 'Weekly mentoring from active professionals.', items: ['Software Engineers', 'Product Managers', 'UX Designers', 'Founders', 'Career Coaches'], icon: <FaGraduationCap size={24} /> },
+  { title: 'Placement Cell', desc: '500+ Partners • 95% Placement Support.', items: ['Resume Building', 'Mock Interviews', 'Referral Network', 'Internships', 'Job Matching'], icon: <FaBriefcase size={24} /> },
+  { title: 'Milestone Tracking', desc: 'Track your weekly goals and score.', items: ['Portfolio Readiness', 'Mock Interview Scores', 'Active Applications', 'DSA Milestones', 'Code Performance'], icon: <FaTrophy size={24} /> },
+  { title: 'Student Community', desc: 'Join an active developer ecosystem.', items: ['Hackathons', 'Campus Clubs', 'Coding Contests', 'Open Source', 'Study Groups'], icon: <FaUsers size={24} /> }
 ];
 
 export const FeaturesSection = () => {
   return (
-    <Box sx={{ py: 10, position: 'relative' }}>
+    <Box sx={{ py: 10, position: 'relative' }} id="why-edge">
       <Container maxWidth="lg">
-        <SectionTitle title="Engineered for Scalability" subtitle="Key Features" />
-        <Grid container spacing={4}>
-          {features.map((feat, idx) => (
-            <Grid item xs={12} sm={6} md={3} key={idx}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
-              >
-                <Card sx={{ 
-                  height: '100%', 
-                  background: 'rgba(15, 23, 42, 0.45)', 
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  p: 2 
-                }}>
-                  <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <Box sx={{ color: '#10b981', display: 'flex', alignItems: 'center' }}>
-                      {feat.icon}
+        <SectionTitle title="Not another course platform. A Career Operating System." subtitle="Why EDGE³" />
+        <Typography variant="body1" color="text.secondary" align="center" sx={{ mb: 6, maxWidth: '600px', mx: 'auto', mt: -4 }}>
+          Everything a student needs to become industry-ready—from doubt solving to job offer—in one intelligent ecosystem.
+        </Typography>
+        <Grid container spacing={3}>
+          {whyEdge.map((card, idx) => (
+            <Grid item xs={12} sm={6} md={4} key={idx}>
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.05 }} whileHover={{ y: -5 }}>
+                <Card sx={{ height: '100%', background: 'rgba(15, 23, 42, 0.45)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                  <CardContent sx={{ p: 3 }}>
+                    <Box display="flex" alignItems="center" gap={1.5} mb={1.5} color="#10b981">
+                      {card.icon}
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#fff' }}>{card.title}</Typography>
                     </Box>
-                    <Typography variant="h6" sx={{ fontWeight: 700, color: '#fff' }}>
-                      {feat.title}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {feat.desc}
-                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 2, fontWeight: 500 }}>{card.desc}</Typography>
+                    <Grid container spacing={1}>
+                      {card.items.map((item, itemIdx) => (
+                        <Grid item xs={6} key={itemIdx} display="flex" alignItems="center" gap={0.5}>
+                          <FaDotCircle size={8} color="#10b981" />
+                          <Typography variant="caption" color="text.primary" sx={{ fontSize: '0.75rem' }}>{item}</Typography>
+                        </Grid>
+                      ))}
+                    </Grid>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -53,4 +50,5 @@ export const FeaturesSection = () => {
     </Box>
   );
 };
+
 export default FeaturesSection;

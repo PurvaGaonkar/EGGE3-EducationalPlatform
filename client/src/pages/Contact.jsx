@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Container, Grid, Typography, TextField, Button, Alert, Card, CardContent } from '@mui/material';
+import { Box, Container, Typography, TextField, Button, Alert, Card, CardContent } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -36,11 +36,11 @@ export const Contact = () => {
 
   return (
     <Box sx={{ py: 10 }}>
-      <Container maxWidth="lg">
+      <Container maxWidth="sm">
         <SectionTitle title="Get in Touch" subtitle="Contact Support" />
-        <Grid container spacing={6}>
-          <Grid item xs={12} md={6}>
-            <Typography variant="h5" sx={{ fontFamily: 'Outfit', fontWeight: 800, mb: 2, color: '#fff' }}>Submit a Message</Typography>
+        <Card sx={{ background: 'rgba(15, 23, 42, 0.45)', border: '1px solid rgba(255, 255, 255, 0.08)', backdropFilter: 'blur(8px)', p: 2 }}>
+          <CardContent>
+            <Typography variant="h5" align="center" sx={{ fontFamily: 'Outfit', fontWeight: 800, mb: 3, color: '#fff' }}>Submit a Message</Typography>
             {success && <Alert severity="success" sx={{ mb: 3 }}>Message submitted successfully! We'll reply within 24 hours.</Alert>}
             {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
             <Box component="form" onSubmit={handleSubmit(onSubmit)} display="flex" flexDirection="column" gap={2.5}>
@@ -48,26 +48,12 @@ export const Contact = () => {
               <TextField {...register('email')} error={!!errors.email} helperText={errors.email?.message} label="Email Address" fullWidth variant="outlined" />
               <TextField {...register('subject')} error={!!errors.subject} helperText={errors.subject?.message} label="Subject" fullWidth variant="outlined" />
               <TextField {...register('message')} error={!!errors.message} helperText={errors.message?.message} label="Message" multiline rows={4} fullWidth variant="outlined" />
-              <Button type="submit" variant="contained" color="primary" disabled={isSubmitting} size="large">
+              <Button type="submit" variant="contained" color="primary" disabled={isSubmitting} size="large" fullWidth>
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </Button>
             </Box>
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <Typography variant="h5" sx={{ fontFamily: 'Outfit', fontWeight: 800, mb: 2, color: '#fff' }}>Office Location</Typography>
-            <Card sx={{ background: 'rgba(15,23,42,0.3)', border: '1px solid rgba(255,255,255,0.05)', height: '360px', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', width: '100%', height: '100%', background: 'radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)' }} />
-              <CardContent sx={{ zIndex: 1, textAlign: 'center' }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#10b981' }}>San Francisco, CA</Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>100 Pine Street, Suite 1200</Typography>
-                <Typography variant="body2" color="text.secondary">San Francisco, CA 94111</Typography>
-                <Box mt={4} sx={{ width: '200px', height: '100px', border: '1px dashed rgba(16,185,129,0.3)', borderRadius: '8px', mx: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Typography variant="caption" color="text.secondary">[ Interactive Map Placeholder ]</Typography>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+          </CardContent>
+        </Card>
       </Container>
     </Box>
   );

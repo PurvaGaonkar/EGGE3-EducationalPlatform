@@ -60,10 +60,7 @@ export const CourseCard = ({ course }) => {
             {course.description}
           </Typography>
 
-          <Box display="flex" justifyContent="space-between" alignItems="center" mt="auto">
-            <Typography variant="h6" sx={{ color: '#10b981', fontWeight: 800 }}>
-              ${course.price}
-            </Typography>
+          <Box display="flex" justifyContent="flex-end" alignItems="center" mt="auto">
             <Button component={Link} to={`/courses/${course._id}`} size="small" variant="contained" color="primary">
               Learn More
             </Button>

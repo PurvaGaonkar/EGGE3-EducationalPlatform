@@ -27,9 +27,4 @@ export const courseValidator = [
     .notEmpty()
     .withMessage('Duration is required')
     .trim(),
-  body('price')
-    .notEmpty()
-    .withMessage('Price is required')
-    .isFloat({ min: 0 })
-    .withMessage('Price must be a positive number'),
 ];
