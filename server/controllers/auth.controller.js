@@ -3,7 +3,7 @@ import * as authService from '../services/auth.service.js';
 const setTokenCookie = (res, token) => {
   const cookieOptions = {
     httpOnly: true,
-    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
   };
@@ -57,6 +57,30 @@ export const getMe = async (req, res, next) => {
       isVerified: req.user.isVerified,
     };
     res.status(200).json({ success: true, user });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const forgotPassword = async (req, res, next) => {
+  try {
+    const { email } = req.body;
+    const { resetToken } = await authService.forgotPasswordUser({ email });
+    res.status(200).json({
+      success: true,
+      message: 'Reset link sent to your email (simulation)',
+      token: resetToken // Expose reset token to frontend for easy testing
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const resetPassword = async (req, res, next) => {
+  try {
+    const { token, password } = req.body;
+    await authService.resetPasswordUser({ token, password });
+    res.status(200).json({ success: true, message: 'Password reset successful' });
   } catch (error) {
     next(error);
   }

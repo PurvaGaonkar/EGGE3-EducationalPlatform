@@ -31,3 +31,23 @@ export const loginValidator = [
     .notEmpty()
     .withMessage('Password is required'),
 ];
+
+export const forgotPasswordValidator = [
+  body('email')
+    .notEmpty()
+    .withMessage('Email is required')
+    .isEmail()
+    .withMessage('Must be a valid email address')
+    .normalizeEmail(),
+];
+
+export const resetPasswordValidator = [
+  body('token')
+    .notEmpty()
+    .withMessage('Reset token is required'),
+  body('password')
+    .notEmpty()
+    .withMessage('New password is required')
+    .isLength({ min: 6 })
+    .withMessage('Password must be at least 6 characters'),
+];

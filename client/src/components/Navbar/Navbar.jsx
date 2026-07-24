@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { AppBar, Toolbar, Button, Box, IconButton, Drawer, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import Logo from '../Loader/Logo.jsx';
 
 export const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -24,7 +25,7 @@ export const Navbar = () => {
 
   return (
     <AppBar position="sticky" sx={{ background: 'rgba(9, 9, 11, 0.7)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)', boxShadow: 'none' }}>
-      <Toolbar sx={{ justifyContent: 'space-between', maxWith: '1200px', width: '100%', margin: '0 auto', px: 2 }}>
+      <Toolbar sx={{ justifyContent: 'space-between', maxWidth: '1200px', width: '100%', margin: '0 auto', px: 2 }}>
         <Box display="flex" alignItems="center" component={Link} to="/" sx={{ textDecoration: 'none', gap: 1 }}>
           <Logo size={32} />
           <Box sx={{ color: '#f4f4f5', fontWeight: 800, fontSize: '1.2rem', fontFamily: 'Outfit', letterSpacing: '0.05em' }}>EDGE³</Box>
@@ -32,7 +33,16 @@ export const Navbar = () => {
 
         <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 3 }}>
           {navItems.map((item) => (
-            <Button key={item.label} component={Link} to={item.path} sx={{ color: '#a1a1aa', '&:hover': { color: '#10b981' } }}>
+            <Button 
+              key={item.label} 
+              component={Link} 
+              to={item.path} 
+              sx={{ 
+                color: location.pathname === item.path ? '#10b981' : '#a1a1aa', 
+                fontWeight: location.pathname === item.path ? 700 : 500,
+                '&:hover': { color: '#10b981' } 
+              }}
+            >
               {item.label}
             </Button>
           ))}
@@ -68,7 +78,13 @@ export const Navbar = () => {
           <List>
             {navItems.map((item) => (
               <ListItem key={item.label} disablePadding>
-                <ListItemButton component={Link} to={item.path} onClick={() => setMobileOpen(false)}>
+                <ListItemButton 
+                  component={Link} 
+                  to={item.path} 
+                  selected={location.pathname === item.path}
+                  onClick={() => setMobileOpen(false)}
+                  sx={{ '&.Mui-selected': { color: '#10b981', bgcolor: 'rgba(16, 185, 129, 0.08)' } }}
+                >
                   <ListItemText primary={item.label} sx={{ color: '#f4f4f5' }} />
                 </ListItemButton>
               </ListItem>

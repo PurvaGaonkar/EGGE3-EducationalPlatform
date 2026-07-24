@@ -12,6 +12,17 @@ const users = [
   { name: 'Aarav Sharma', email: 'student@edge3.cube', password: 'password123', role: 'student', isVerified: true }
 ];
 
+const categoryImages = {
+  'Development': 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600',
+  'AI': 'https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=600',
+  'Data Science': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600',
+  'Cloud': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600',
+  'Security': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=600',
+  'Design': 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=600',
+  'Languages': 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600',
+  'Interview Prep': 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600'
+};
+
 const rawPrograms = [
   { title: 'Full Stack Web Development', cat: 'Development', diff: 'Intermediate', dur: '45h', inst: 'Dr. Sarah Mitchell' },
   { title: 'Artificial Intelligence', cat: 'AI', diff: 'Advanced', dur: '50h', inst: 'Prof. Alan Turing' },
@@ -45,7 +56,7 @@ const seedDB = async () => {
     const createdUsers = await User.create(users);
     const student = createdUsers.find(u => u.role === 'student');
 
-    const formattedCourses = rawPrograms.map((p, idx) => ({
+    const formattedCourses = rawPrograms.map((p) => ({
       title: p.title,
       description: `Become industry-ready in ${p.title}. Learn essential skills, work on startup-level projects, get mock interviews, and land placements.`,
       instructor: p.inst,
@@ -54,7 +65,7 @@ const seedDB = async () => {
       duration: p.dur,
       rating: parseFloat((4.5 + Math.random() * 0.5).toFixed(1)),
       numReviews: Math.floor(Math.random() * 50) + 5,
-      thumbnail: `https://images.unsplash.com/photo-${1618401471353 + idx * 100}?q=80&w=600`,
+      thumbnail: categoryImages[p.cat] || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600',
       projects: [`Real-world ${p.title} Integration`, `Enterprise ${p.title} System`],
       syllabus: [
         { title: 'Module 1: Fundamentals', description: 'Core basics and workspace configurations.', duration: '10 hours' },
@@ -65,7 +76,6 @@ const seedDB = async () => {
 
     const createdCourses = await Course.create(formattedCourses);
 
-    // Initial student enrollment
     await Enrollment.create({
       user: student._id,
       course: createdCourses[0]._id,

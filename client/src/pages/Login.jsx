@@ -46,6 +46,11 @@ export const Login = () => {
           <Box component="form" onSubmit={handleSubmit(onSubmit)} display="flex" flexDirection="column" gap={2.5}>
             <TextField {...register('email')} error={!!errors.email} helperText={errors.email?.message} label="Email Address" fullWidth variant="outlined" />
             <TextField {...register('password')} error={!!errors.password} helperText={errors.password?.message} type="password" label="Password" fullWidth variant="outlined" />
+            <Box display="flex" justifyContent="flex-end" sx={{ mt: -1, mb: 0.5 }}>
+              <MuiLink component={Link} to="/forgot-password" variant="body2" color="primary" sx={{ textDecoration: 'none' }}>
+                Forgot Password?
+              </MuiLink>
+            </Box>
             <Button type="submit" variant="contained" color="primary" disabled={isSubmitting} size="large" fullWidth>
               {isSubmitting ? 'Signing In...' : 'Sign In'}
             </Button>

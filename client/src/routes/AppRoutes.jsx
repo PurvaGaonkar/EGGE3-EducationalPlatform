@@ -13,6 +13,8 @@ const CourseDetails = lazy(() => import('../pages/CourseDetails.jsx'));
 const Contact = lazy(() => import('../pages/Contact.jsx'));
 const Login = lazy(() => import('../pages/Login.jsx'));
 const Register = lazy(() => import('../pages/Register.jsx'));
+const ForgotPassword = lazy(() => import('../pages/ForgotPassword.jsx'));
+const ResetPassword = lazy(() => import('../pages/ResetPassword.jsx'));
 const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 
 // Dashboard Pages
@@ -40,6 +42,8 @@ export const AppRoutes = () => {
           <Route path="contact" element={<Contact />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password" element={<ResetPassword />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
